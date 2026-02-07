@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard AJB</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      color: #25304d;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #0f4c81 54%, transparent 80%),
+        radial-gradient(circle at bottom right, #1c82d4 29%, transparent 85%),
+        linear-gradient(135deg, #001f3f 70%, #001022 99%);
+    }
+    .container {
+      max-width: 97vw;
+      margin: 44px 14px 0 14px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 36px rgba(44,140,208,0.11);
+      padding: 28px 14px 28px 14px;
+      position: relative;
+      border-top: 7px solid #1c82d4;
+    }
+    .content { margin-left: 250px; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100vh;
+      background: rgba(31,58,80,0.85);
+      border-right: 1px solid rgba(168, 208, 230, 0.22);
+      box-shadow: 0 8px 24px rgba(31,58,80,0.18);
+      backdrop-filter: blur(7px);
+      padding: 18px 14px;
+      color: #eaf3ff;
+    }
+    .sidebar h2 { font-size: 1.1rem; margin: 0 0 10px 0; color: #eaf3ff; }
+    .menu { display: flex; flex-direction: column; gap: 8px; }
+    .menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(15,76,129,0.55);
+      border: 1px solid rgba(59,187,234,0.35);
+      box-shadow: 0 3px 12px rgba(44,140,208,0.10);
+      font-weight: 700;
+    }
+    .menu a:hover { background: rgba(61,169,252,0.85); color: #eaf3ff; }
+    @media (max-width: 800px) { .content { margin-left: 200px; } .sidebar { width: 200px; } }
+    .logo-img {
+      width: 150px;
+      max-width: 95vw;
+      display: block;
+      margin: -7px auto 18px auto;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(44,140,208,0.12);
+      background: none;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #23395d;
+      margin-bottom: 10px;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+      border-bottom: 4px solid #1c82d4;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 8px;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 25px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      border: 1.5px solid #3bbbea;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 16px rgba(44,140,208,0.11);
+      transition: background 0.22s, box-shadow 0.19s, transform 0.13s;
+      color: #fff;
+      background: linear-gradient(90deg, #23395d 66%, #0f4c81 100%);
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #3da9fc 87%, #3da9fc 99%);
+      box-shadow: 0 7px 22px rgba(44,140,208,0.16);
+      transform: scale(1.05);
+      color: #e2e8ff;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #f7fbff;
+      border-radius: 16px;
+      padding: 16px 16px 14px 16px;
+      box-shadow: 0 4px 18px rgba(44,140,208,0.07);
+      border: 1px solid #e5eaf4;
+    }
+    .card-title {
+      color: #1c82d4;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #23395d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .panel {
+      background: #f7fbff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(44,140,208,0.07);
+      border: 1px solid #e5eaf4;
+    }
+    .panel h2 {
+      font-size: 1.15rem;
+      color: #23395d;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    /* Chart */
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 200px;
+      padding: 8px 8px 0 8px;
+      border: 1px dashed #e5eaf4;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .bar-slot {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .bar {
+      width: 70%;
+      background: linear-gradient(180deg, #3da9fc, #1c82d4);
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 2px 8px rgba(44,140,208,0.18);
+    }
+    .bar-labels {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #23395d;
+      justify-content: space-between;
+    }
+    /* Table */
+    .table-container { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 18px rgba(44,140,208,0.07);
+      font-size: 0.98rem;
+      margin-top: 8px;
+    }
+    th, td { padding: 10px; border-bottom: 2px solid #e5eaf4; text-align: left; }
+    th { background: #23395d; color: #fff; }
+    /* Notifications */
+    .notif {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notif-item {
+      background: #fff;
+      border: 1px solid #e5eaf4;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="{{ url_for('static', filename='logoppat.png') }}" alt="Logo Notaris PPAT" class="logo-img">
+    <h1>Dashboard AJB</h1>
+
+    <div class="sidebar">
+      <h2>Menu</h2>
+      <div class="menu">
+        <a href="{{ url_for('home') }}">🏠 Halaman Awal</a>
+        <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('warga_list') }}">📑 Rekap Data AJB</a>
+        <a href="{{ url_for('add_warga') }}">➕ Tambah AJB Baru</a>
+        <a href="{{ url_for('search') }}">🔎 Cari Data AJB</a>
+      </div>
+    </div>
+    <div class="content">
+
+    <div class="panel">
+      <h2>Cari Data Akta Jual Beli (AJB)</h2>
+      <form method="GET" action="{{ url_for('search') }}" class="search-bar">
+        <input type="text" name="kata_kunci" class="search-input" placeholder="Masukkan nama penjual / pembeli / nomor AJB / nomor hak / No. telepon / NIK">
+        <button type="submit" class="btn">Cari</button>
+      </form>
+      <div class="desc">
+        Gunakan fitur pencarian ini untuk menemukan data Akta Jual Beli (AJB) berdasarkan beberapa kriteria, seperti nama penyerah, nama penerima, nomor AJB, nomor hak, NIK, atau nomor telepon klien. Isi salah satu atau beberapa kolom kemudian klik tombol ‘Cari’ untuk menampilkan hasil AJB yang sesuai.
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Total AJB Tersimpan</div>
+        <div class="card-value">{{ total }} dokumen</div>
+      </div>
+      <div class="card">
+        <div class="card-title">AJB Bulan {{ current_month_label }}</div>
+        <div class="card-value">{{ bulan_ini }} dokumen</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sedang Diproses</div>
+        <div class="card-value">{{ sedang_diproses }}</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Selesai</div>
+        <div class="card-value">{{ selesai }}</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Menunggu Berkas</div>
+        <div class="card-value">{{ menunggu_berkas }}</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Grafik Jumlah AJB per Bulan ({{ current_year }})</h2>
+        <form method="GET" action="{{ url_for('dashboard') }}" style="margin-bottom:8px; display:flex; gap:8px; align-items:center;">
+          <label for="year" style="font-weight:700; color:#1c82d4;">Tahun</label>
+          <select name="year" id="year" style="padding:7px 10px; border:1.5px solid #e5eaf4; border-radius:8px;">
+            {% for y in year_options %}
+              <option value="{{ y }}" {% if y == selected_year %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn" style="padding:7px 14px;">Terapkan</button>
+        </form>
+        {% if has_chart_data %}
+        <div class="chart">
+          {% for c in month_counts %}
+            <div class="bar-slot">
+              <div class="bar" style="height: {{ ((c / max_count) * 180) | round(0) }}px" title="{{ c }}"></div>
+            </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div style="padding:12px; border:1px dashed #e5eaf4; border-radius:12px; background:#fff; color:#7b8aa6;">
+          Belum ada data grafik untuk tahun ini.
+        </div>
+        {% endif %}
+        <div class="bar-labels">
+          {% for m in months_labels %}
+            <span style="flex:1; text-align:center;">{{ m }}</span>
+          {% endfor %}
+        </div>
+        <div class="bar-labels" style="margin-top:4px; font-weight:700;">
+          {% for c in month_counts %}
+            <span style="flex:1; text-align:center;">{{ c }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Panel Notifikasi</h2>
+        <div class="notif">
+          <div class="notif-item">{{ notif_berkas }} AJB berkas belum lengkap.</div>
+          <div class="notif-item">{{ notif_tenggat }} AJB melewati tenggat penandatanganan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h2>10 AJB Terbaru</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>No AJB</th>
+              <th>Tanggal</th>
+              <th>Nama Penyerah</th>
+              <th>Nama Penerima</th>
+              <th>Staff Notaris</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in latest %}
+            <tr>
+              <td>{{ r['nomor_akta'] or '-' }}</td>
+              <td>{{ r['tanggal'] or '-' }}</td>
+              <td>{{ r['nama_penyerah'] or '-' }}</td>
+              <td>{{ r['nama_penerima'] or '-' }}</td>
+              <td>{{ r['nama_pegawai'] or '-' }}</td>
+              <td>
+                {% if (r['data_lengkap'] == 'Ya') and (r['nomor_akta']|default('') != '') %}
+                  Selesai
+                {% elif r['data_lengkap'] == 'Tidak' %}
+                  Menunggu berkas
+                {% else %}
+                  Sedang diproses
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center; color:#888;">Belum ada data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>

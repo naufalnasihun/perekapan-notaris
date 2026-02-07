@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Perekapan Notaris AJB</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      color: #25304d;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #0f4c81 54%, transparent 80%),
+        radial-gradient(circle at bottom right, #1c82d4 29%, transparent 85%),
+        linear-gradient(135deg, #001f3f 70%, #001022 99%);
+    }
+    .container {
+      max-width: 97vw;
+      margin: 44px 14px 0 14px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 36px rgba(44,140,208,0.11);
+      padding: 32px 12px 28px 12px;
+      position: relative;
+      border-top: 7px solid #1c82d4;
+    }
+    .content { margin-left: 250px; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100vh;
+      background: rgba(31,58,80,0.85);
+      border-right: 1px solid rgba(168, 208, 230, 0.22);
+      box-shadow: 0 8px 24px rgba(31,58,80,0.18);
+      backdrop-filter: blur(7px);
+      padding: 18px 14px;
+      color: #eaf3ff;
+    }
+    .sidebar h2 { font-size: 1.1rem; margin: 0 0 10px 0; color: #eaf3ff; }
+    .menu { display: flex; flex-direction: column; gap: 8px; }
+    .menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(15,76,129,0.55);
+      border: 1px solid rgba(59,187,234,0.35);
+      box-shadow: 0 3px 12px rgba(44,140,208,0.10);
+      font-weight: 700;
+    }
+    .menu a:hover { background: rgba(61,169,252,0.85); color: #eaf3ff; }
+    @media (max-width: 800px) { .content { margin-left: 200px; } .sidebar { width: 200px; } }
+    .logo-img {
+      width: 150px;
+      max-width: 95vw;
+      display: block;
+      margin: -7px auto 20px auto;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(44,140,208,0.12);
+      background: none;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #23395d;
+      margin-bottom: 14px;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+      border-bottom: 4px solid #1c82d4;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 8px;
+    }
+    .btn-add, .btn-home, .btn-print, .btn-excel {
+      display: inline-block;
+      padding: 11px 25px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.09rem;
+      letter-spacing: 0.03em;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 16px rgba(44,140,208,0.11);
+      transition: background 0.22s, box-shadow 0.19s, transform 0.13s;
+    }
+    .btn-add {
+      background: linear-gradient(90deg, #23395d 62%, #0f4c81 100%);
+      color: rgb(255, 255, 255);
+      border: 1.5px solid #3bbbea;
+    }
+    .btn-add:hover {
+      background: linear-gradient(90deg, #3da9fc 85%, #3da9fc 100%);
+      box-shadow: 0 7px 25px rgba(44,140,208,0.17);
+      transform: scale(1.04);
+    }
+    .btn-home {
+      background: linear-gradient(90deg, #23395d 66%, #0f4c81 100%);
+      color: #fff;
+      border: 1.5px solid #3bbbea;
+    }
+    .btn-home:hover {
+      background: linear-gradient(90deg, #3da9fc 87%, #3da9fc 99%);
+      box-shadow: 0 7px 22px rgba(44,140,208,0.16);
+      transform: scale(1.05);
+      color: #e2e8ff;
+    }
+    .btn-print, .btn-excel {
+      background: linear-gradient(90deg, #23395d 66%, #0f4c81 100%);
+      color: #fff;
+      border: 1.5px solid #3bbbea;
+    }
+    .btn-print:hover, .btn-excel:hover {
+      background: linear-gradient(90deg, #3da9fc 87%, #3da9fc 99%);
+      box-shadow: 0 7px 22px rgba(44,140,208,0.16);
+      transform: scale(1.05);
+      color: #e2e8ff;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f7fbff;
+      border-radius: 15px;
+      box-shadow: 0 4px 18px rgba(44,140,208,0.07);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 2px solid #e5eaf4;
+      text-align: left;
+    }
+    th {
+      background: #23395d;
+      color: #fff;
+      font-size: 1.07rem;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      letter-spacing: 0.01em;
+      border-right: 2px solid #fff;
+      border-bottom: 3px solid #1c82d4;
+      text-shadow: 0 2.5px 8px rgba(44,140,208,0.09);
+      box-shadow: 0 2.5px 6px rgba(44,140,208,0.10);
+    }
+    th:last-child { border-right: none; }
+    td {
+      background: transparent;
+      color: #23395d;
+      font-weight: 520;
+      border-right: 2px solid #fff;
+    }
+    td:last-child { border-right: none; }
+    tr {
+      transition: background 0.13s;
+    }
+    tr:hover { background-color: #edf4ff; }
+
+    @media (max-width: 950px) {
+      .container { padding: 11px 2px;}
+      th, td { padding: 7px 6px; font-size: 0.92rem;}
+      h1 { font-size: 1.28rem;}
+      .logo-img { width: 90px;}
+      .btn-add, .btn-home, .btn-print, .btn-excel { font-size: 0.96rem; padding:8px 13px;}
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0; border-radius: 0; }
+      .logo-img { width: 54px;}
+      th, td { padding: 6px 2px; font-size: 0.83rem;}
+      .btn-add, .btn-home, .btn-print, .btn-excel { font-size: 0.90rem; padding:7px 10px;}
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn-add, .btn-home, .btn-print, .btn-excel { width: 100%; text-align: center; }
+    }
+
+    /* STYLE KHUSUS SAAT PRINT */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 5mm 5mm 5mm 5mm;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      .actions,
+      .logo-img,
+      h1 {
+        display: none !important;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        border-radius: 0;
+        width: 100%;
+        padding: 5mm;
+        max-width: 100%;
+      }
+
+      .table-container {
+        overflow: visible !important;
+        width: 100%;
+      }
+
+      table {
+        width: 100%;
+        font-size: 0.65rem;
+        box-shadow: none;
+        border-radius: 0;
+        background: #fff;
+      }
+
+      th {
+        background: #23395d;
+        color: #fff;
+        padding: 4px 3px;
+        font-size: 0.65rem;
+        position: static;
+        border-right: 1px solid #ddd;
+      }
+
+      th:last-child {
+        border-right: none;
+      }
+
+      td {
+        padding: 3px 3px;
+        border-right: 1px solid #ddd;
+        word-wrap: break-word;
+        white-space: normal;
+      }
+
+      td:last-child {
+        border-right: none;
+      }
+
+      tr {
+        page-break-inside: avoid;
+      }
+
+      tr:hover {
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Menu</h2>
+    <div class="menu">
+      <a href="{{ url_for('home') }}">🏠 Halaman Awal</a>
+      <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+      <a href="{{ url_for('warga_list') }}">📑 Rekap Data AJB</a>
+      <a href="{{ url_for('add_warga') }}">➕ Tambah AJB Baru</a>
+      <a href="{{ url_for('search') }}">🔎 Cari Data AJB</a>
+      <a href="{{ url_for('export_excel') }}">📈 Export Excel</a>
+      <a href="#" onclick="window.print()">🖨 Cetak PDF</a>
+    </div>
+  </div>
+  <div class="content">
+  <div class="container">
+    <img src="{{ url_for('static', filename='logoppat.png') }}" alt="Logo Notaris PPAT" class="logo-img">
+    <h1>PEREKAPAN DATA NOTARIS AJB</h1>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>No Telepon</th>
+            <th>Staff Notaris</th>
+            <th>Nomor Akta AJB</th>
+            <th>Tanggal</th>
+            <th>Nama Penyerah</th>
+            <th>Alamat Penyerah</th>
+            <th>NIK Penyerah</th>
+            <th>Nama Penerima</th>
+            <th>Alamat Penerima</th>
+            <th>NIK Penerima</th>
+            <th>Nomor Hak</th>
+            <th>Letak Tanah</th>
+            <th>Luas Tanah</th>
+            <th>Luas Bangunan</th>
+            <th>Harga Transaksi</th>
+            <th>Data Lengkap</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td>{{ r['no_telp'] }}</td>
+            <td>{{ r['nama_pegawai'] }}</td>
+            <td>{{ r['nomor_akta'] }}</td>
+            <td>{{ r['tanggal'] or '-' }}</td>
+            <td>{{ r['nama_penyerah'] or '-' }}</td>
+            <td>{{ r['alamat_penyerah'] or '-' }}</td>
+            <td>{{ r['nik_penyerah'] or '-' }}</td>
+            <td>{{ r['nama_penerima'] or '-' }}</td>
+            <td>{{ r['alamat_penerima'] or '-' }}</td>
+            <td>{{ r['nik_penerima'] or '-' }}</td>
+            <td>{{ r['nomor_hak'] or '-' }}</td>
+            <td>{{ r['letak_tanah'] or '-' }}</td>
+            <td>{{ r['luas_tanah'] or '-' }}</td>
+            <td>{{ r['luas_bangunan'] or '-' }}</td>
+            <td>{{ r['harga_transaksi'] or '-' }}</td>
+            <td>{{ r['data_lengkap'] or '-' }}</td>
+            <td>
+              <a href="{{ url_for('edit_warga', id=r['id']) }}" class="btn-home" style="padding:6px 12px; border-radius:8px;">Edit</a>
+              <form method="POST" action="{{ url_for('delete_warga', id=r['id']) }}" style="display:inline;" onsubmit="return confirm('Hapus data ini?');">
+                <button type="submit" class="btn-print" style="padding:6px 12px; border-radius:8px;">Hapus</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="16" style="text-align:center; color: #888;">Belum ada data</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+  </body>
+  </html>
